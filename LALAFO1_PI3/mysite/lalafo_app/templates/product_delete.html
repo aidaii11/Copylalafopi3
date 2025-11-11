@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удаление товара</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon-warning {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: #fee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .product-info {
+            background: #f7fafc;
+            border-left: 4px solid #e53e3e;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .product-details {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .warning-text {
+            color: #e53e3e;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        form {
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        button, .btn {
+            flex: 1;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            text-align: center;
+            border: none;
+            display: inline-block;
+        }
+
+        button[type="submit"] {
+            background: #e53e3e;
+            color: white;
+        }
+
+        button[type="submit"]:hover {
+            background: #c53030;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.4);
+        }
+
+        .btn-cancel {
+            background: #edf2f7;
+            color: #4a5568;
+        }
+
+        .btn-cancel:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon-warning">⚠️</div>
+
+        <h1>Подтверждение удаления</h1>
+
+        <div class="product-info">
+            <div class="product-name">{{ object.name }}</div>
+            <div class="product-details">
+                {% if object.price %}Цена: {{ object.price }} ₽{% endif %}
+                {% if object.category %} • Категория: {{ object.category }}{% endif %}
+            </div>
+        </div>
+
+        <p class="warning-text">
+            ⚠️ Это действие нельзя отменить. Товар будет удален безвозвратно.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="button-group">
+                <a href="{% url 'product_list' %}" class="btn btn-cancel">Отмена</a>
+                <button type="submit">Удалить товар</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
